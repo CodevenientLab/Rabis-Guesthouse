@@ -17,6 +17,10 @@ npm run build
 
 The production-ready static site is generated in `dist/`. Deploy the contents of that directory with your hosting provider.
 
+## GitHub Pages
+
+Every push to `main` builds and deploys the site to [https://codevenientlab.github.io/Rabis-Guesthouse/](https://codevenientlab.github.io/Rabis-Guesthouse/). The workflow configures GitHub Pages and publishes the Vite build automatically.
+
 Designed & Engineered by Codevenient Consulting.
 
 ## Structure

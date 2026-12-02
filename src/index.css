@@ -72,6 +72,11 @@ body { font-family: var(--font-sans); background-color: var(--color-cream); colo
   .lift:hover { transform: none; }
 }
 
+@media (max-width: 639px) {
+  .reveal[data-anim="left"],
+  .reveal[data-anim="right"] { transform: translateY(24px); }
+}
+
 /* Hero entrance waits for the splash to lift */
 .header-drop, .hero-in, .word > span { animation-play-state: paused; }
 .ready .header-drop, .ready .hero-in, .ready .word > span { animation-play-state: running; }
