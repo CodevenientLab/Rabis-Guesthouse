@@ -48,7 +48,12 @@ export default function Footer({ onPolicy }) {
             <button type="button" className="hover:text-white" onClick={() => onPolicy('terms')}>Booking Terms</button>
             <button type="button" className="hover:text-white" onClick={() => onPolicy('cancellation')}>Cancellation Policy</button>
           </div>
-          <p>Designed & engineered by Codevenient Consulting</p>
+          <p>
+            Designed & engineered by{' '}
+            <a href="https://codevenient.co.za/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 transition-colors hover:text-white">
+              Codevenient Consulting
+            </a>
+          </p>
         </div>
       </div>
     </footer>
