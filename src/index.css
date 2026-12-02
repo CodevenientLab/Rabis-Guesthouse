@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Brand tokens: change these to re-skin the whole site */
+  --color-cream: #FAF8F5;
+  --color-sand: #E2DDD2;
+  --color-forest: #18221E;
+  --color-forest-soft: #24322C;
+  --color-bronze: #A67C46;
+  --color-bronze-dark: #8F6836;
+  --color-ink: #1E2320;
+  --color-muted: #59615C;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); background-color: var(--color-cream); color: var(--color-ink); }
+
+:focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 2px; }
+
+.splash { transition: opacity .5s ease, visibility .5s ease; }
+.splash-hide { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .splash { transition: none; }
+}
+
+/* ---------- Motion ---------- */
+.reveal { opacity: 0; transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms); will-change: transform, opacity; }
+.reveal[data-anim="rise"]  { transform: translateY(36px); }
+.reveal[data-anim="drop"]  { transform: translateY(-48px) scale(.97); }
+.reveal[data-anim="left"]  { transform: translateX(-48px); }
+.reveal[data-anim="right"] { transform: translateX(48px); }
+.reveal[data-anim="scale"] { transform: scale(.9); }
+.reveal-in { opacity: 1; transform: none !important; }
+
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes wordUp { from { opacity: 0; transform: translateY(110%) rotate(3deg); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stepIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes sheen { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+
+.kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+.header-drop { animation: dropIn .8s cubic-bezier(.2,.8,.2,1) .15s both; }
+.word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.word > span { display: inline-block; animation: wordUp .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d,0ms); }
+.hero-in { animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d,0ms); }
+.bob { animation: bob 1.8s ease-in-out infinite; }
+.modal-backdrop { animation: fadeIn .25s ease both; }
+.modal-panel { animation: panelIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.step-in { animation: stepIn .4s cubic-bezier(.2,.8,.2,1) both; }
+
+.lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -18px rgb(24 34 30 / .35); }
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .28), transparent); transform: translateX(-120%) skewX(-20deg); }
+.btn-sheen:hover::after { animation: sheen .8s ease; }
+.btn-sheen:active { transform: scale(.98); }
+.link-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+.link-line:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none !important; transition: none; }
+  .kenburns, .bob, .header-drop, .word > span, .hero-in, .modal-backdrop, .modal-panel, .step-in { animation: none !important; }
+  .lift:hover { transform: none; }
+}
+
+/* Hero entrance waits for the splash to lift */
+.header-drop, .hero-in, .word > span { animation-play-state: paused; }
+.ready .header-drop, .ready .hero-in, .ready .word > span { animation-play-state: running; }
